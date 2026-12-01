@@ -35,8 +35,8 @@
     "fmt": "oxfmt --write ."
   },
   "devDependencies": {
-    "@types/google-apps-script": "2.0.16",
-    "@types/node": "^26.6.7",
+    "@types/google-apps-script": "2.0.18",
+    "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^5.1.2",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",

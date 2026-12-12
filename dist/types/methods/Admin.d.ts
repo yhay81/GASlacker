@@ -1,4 +1,8 @@
 import BaseAPI, { type SlackParams } from './BaseAPI';
+declare class AdminAnalyticsChannels extends BaseAPI {
+    activity(params?: SlackParams): import("./BaseAPI").SlackResponse;
+    metadata(params?: SlackParams): import("./BaseAPI").SlackResponse;
+}
 declare class AdminAnalyticsMembers extends BaseAPI {
     activity(params?: SlackParams): import("./BaseAPI").SlackResponse;
     metadata(params?: SlackParams): import("./BaseAPI").SlackResponse;
@@ -12,6 +16,7 @@ declare class AdminAnalyticsSlackbot extends BaseAPI {
     tools(params?: SlackParams): import("./BaseAPI").SlackResponse;
 }
 declare class AdminAnalytics extends BaseAPI {
+    channels: AdminAnalyticsChannels;
     members: AdminAnalyticsMembers;
     messages: AdminAnalyticsMessages;
     slackbot: AdminAnalyticsSlackbot;

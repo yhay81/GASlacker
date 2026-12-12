@@ -75,6 +75,12 @@ export default class Apps extends BaseAPI {
     },
   }
 
+  public collaborators = {
+    add: (params: SlackParams = {}) => this._post('apps.collaborators.add', params),
+    list: (params: SlackParams = {}) => this._post('apps.collaborators.list', params),
+    remove: (params: SlackParams = {}) => this._post('apps.collaborators.remove', params),
+  }
+
   public datastore = {
     bulkDelete: (params: SlackParams = {}) => this._post('apps.datastore.bulkDelete', params),
     bulkGet: (params: SlackParams = {}) => this._post('apps.datastore.bulkGet', params),

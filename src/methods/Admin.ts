@@ -6,6 +6,16 @@ function legalHoldParams(params: SlackParams, arrayField: string): SlackParams {
   return Array.isArray(value) ? { ...params, [arrayField]: JSON.stringify(value) } : params
 }
 
+class AdminAnalyticsChannels extends BaseAPI {
+  public activity(params: SlackParams = {}) {
+    return this._get('admin.analytics.channels.activity', params)
+  }
+
+  public metadata(params: SlackParams = {}) {
+    return this._get('admin.analytics.channels.metadata', params)
+  }
+}
+
 class AdminAnalyticsMembers extends BaseAPI {
   public activity(params: SlackParams = {}) {
     return this._get('admin.analytics.members.activity', params)
@@ -37,11 +47,13 @@ class AdminAnalyticsSlackbot extends BaseAPI {
 }
 
 class AdminAnalytics extends BaseAPI {
+  public channels
   public members
   public messages
   public slackbot
   constructor(token: string | null, retries_limit?: number) {
     super(token, retries_limit)
+    this.channels = new AdminAnalyticsChannels(token, retries_limit)
     this.members = new AdminAnalyticsMembers(token, retries_limit)
     this.messages = new AdminAnalyticsMessages(token, retries_limit)
     this.slackbot = new AdminAnalyticsSlackbot(token, retries_limit)

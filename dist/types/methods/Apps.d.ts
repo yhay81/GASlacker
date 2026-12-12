@@ -33,6 +33,11 @@ export default class Apps extends BaseAPI {
             get: (params?: SlackParams) => import("./BaseAPI").SlackResponse;
         };
     };
+    collaborators: {
+        add: (params?: SlackParams) => import("./BaseAPI").SlackResponse;
+        list: (params?: SlackParams) => import("./BaseAPI").SlackResponse;
+        remove: (params?: SlackParams) => import("./BaseAPI").SlackResponse;
+    };
     datastore: {
         bulkDelete: (params?: SlackParams) => import("./BaseAPI").SlackResponse;
         bulkGet: (params?: SlackParams) => import("./BaseAPI").SlackResponse;

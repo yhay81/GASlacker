@@ -982,12 +982,24 @@ var GASlacker = (function(exports) {
 				return this._post_file("apps.icon.set", { file }, fields);
 			} };
 			this.links = { toggle: (params = {}) => this._post_form("apps.links.toggle", params) };
-			this.managed = { permissions: { set: (params = {}) => this._post("apps.managed.permissions.set", params) } };
+			this.managed = {
+				permissions: { set: (params = {}) => this._post("apps.managed.permissions.set", params) },
+				teamAccess: { revoke: (params = {}) => this._post("apps.managed.teamAccess.revoke", params) }
+			};
 			this.connections = new AppsConnections(token, retries_limit);
 			this.eventAuthorizations = new AppsEventAuthorizations(token, retries_limit);
 			this.event = { authorizations: this.eventAuthorizations };
 			this.manifest = new AppsManifest(token, retries_limit);
 			this.user = new AppsUser(token, retries_limit);
+		}
+		connectManager(params = {}) {
+			return this._post("apps.connectManager", params);
+		}
+		disconnectManager(params = {}) {
+			return this._post("apps.disconnectManager", params);
+		}
+		managedInstall(params = {}) {
+			return this._post("apps.managedInstall", params);
 		}
 		uninstall(params = {}) {
 			return this._post_form("apps.uninstall", params);

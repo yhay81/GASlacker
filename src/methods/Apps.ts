@@ -109,6 +109,9 @@ export default class Apps extends BaseAPI {
     permissions: {
       set: (params: SlackParams = {}) => this._post('apps.managed.permissions.set', params),
     },
+    teamAccess: {
+      revoke: (params: SlackParams = {}) => this._post('apps.managed.teamAccess.revoke', params),
+    },
   }
 
   public connections: AppsConnections
@@ -123,6 +126,18 @@ export default class Apps extends BaseAPI {
     this.event = { authorizations: this.eventAuthorizations }
     this.manifest = new AppsManifest(token, retries_limit)
     this.user = new AppsUser(token, retries_limit)
+  }
+
+  public connectManager(params: SlackParams = {}) {
+    return this._post('apps.connectManager', params)
+  }
+
+  public disconnectManager(params: SlackParams = {}) {
+    return this._post('apps.disconnectManager', params)
+  }
+
+  public managedInstall(params: SlackParams = {}) {
+    return this._post('apps.managedInstall', params)
   }
 
   public uninstall(params: SlackParams = {}) {

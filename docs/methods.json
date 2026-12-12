@@ -2,7 +2,7 @@
   "schema_version": 1,
   "generated_from": "tests/routing.spec.ts",
   "effect_policy": "Known reads are read. Destructive action names are destructive. All other actions are write.",
-  "method_count": 412,
+  "method_count": 416,
   "methods": [
     {
       "path": "slack.admin.analytics.getFile",
@@ -1102,6 +1102,34 @@
       "transport": "json",
       "effect": "write",
       "docs": "https://docs.slack.dev/reference/methods/apps.managed.permissions.set/"
+    },
+    {
+      "path": "slack.apps.managed.teamAccess.revoke",
+      "endpoint": "apps.managed.teamAccess.revoke",
+      "transport": "json",
+      "effect": "destructive",
+      "docs": "https://docs.slack.dev/reference/methods/apps.managed.teamAccess.revoke/"
+    },
+    {
+      "path": "slack.apps.managedInstall",
+      "endpoint": "apps.managedInstall",
+      "transport": "json",
+      "effect": "write",
+      "docs": "https://docs.slack.dev/reference/methods/apps.managedInstall/"
+    },
+    {
+      "path": "slack.apps.connectManager",
+      "endpoint": "apps.connectManager",
+      "transport": "json",
+      "effect": "write",
+      "docs": "https://docs.slack.dev/reference/methods/apps.connectManager/"
+    },
+    {
+      "path": "slack.apps.disconnectManager",
+      "endpoint": "apps.disconnectManager",
+      "transport": "json",
+      "effect": "destructive",
+      "docs": "https://docs.slack.dev/reference/methods/apps.disconnectManager/"
     },
     {
       "path": "slack.apps.links.toggle",

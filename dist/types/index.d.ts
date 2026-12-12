@@ -32,6 +32,7 @@ import Slackbot from './methods/Slackbot';
 import SlackLists from './methods/SlackLists';
 import Stars from './methods/Stars';
 import Team from './methods/Team';
+import Todos from './methods/Todos';
 import Tooling from './methods/Tooling';
 import UserGroups from './methods/UserGroups';
 import Users from './methods/Users';
@@ -74,6 +75,7 @@ export declare class Methods {
     slackLists: SlackLists;
     stars: Stars;
     team: Team;
+    todos: Todos;
     tooling: Tooling;
     usergroups: UserGroups;
     users: Users;

@@ -163,6 +163,14 @@ var GASlacker = (function(exports) {
 			[arrayField]: JSON.stringify(value)
 		} : params;
 	}
+	var AdminAnalyticsChannels = class extends BaseAPI {
+		activity(params = {}) {
+			return this._get("admin.analytics.channels.activity", params);
+		}
+		metadata(params = {}) {
+			return this._get("admin.analytics.channels.metadata", params);
+		}
+	};
 	var AdminAnalyticsMembers = class extends BaseAPI {
 		activity(params = {}) {
 			return this._get("admin.analytics.members.activity", params);
@@ -190,6 +198,7 @@ var GASlacker = (function(exports) {
 	var AdminAnalytics = class extends BaseAPI {
 		constructor(token, retries_limit) {
 			super(token, retries_limit);
+			this.channels = new AdminAnalyticsChannels(token, retries_limit);
 			this.members = new AdminAnalyticsMembers(token, retries_limit);
 			this.messages = new AdminAnalyticsMessages(token, retries_limit);
 			this.slackbot = new AdminAnalyticsSlackbot(token, retries_limit);
@@ -951,6 +960,11 @@ var GASlacker = (function(exports) {
 				delete_: (params = {}) => this.auth.external.delete(params),
 				get: (params = {}) => this._post("apps.auth.external.get", params)
 			} };
+			this.collaborators = {
+				add: (params = {}) => this._post("apps.collaborators.add", params),
+				list: (params = {}) => this._post("apps.collaborators.list", params),
+				remove: (params = {}) => this._post("apps.collaborators.remove", params)
+			};
 			this.datastore = {
 				bulkDelete: (params = {}) => this._post("apps.datastore.bulkDelete", params),
 				bulkGet: (params = {}) => this._post("apps.datastore.bulkGet", params),
@@ -968,12 +982,24 @@ var GASlacker = (function(exports) {
 				return this._post_file("apps.icon.set", { file }, fields);
 			} };
 			this.links = { toggle: (params = {}) => this._post_form("apps.links.toggle", params) };
-			this.managed = { permissions: { set: (params = {}) => this._post("apps.managed.permissions.set", params) } };
+			this.managed = {
+				permissions: { set: (params = {}) => this._post("apps.managed.permissions.set", params) },
+				teamAccess: { revoke: (params = {}) => this._post("apps.managed.teamAccess.revoke", params) }
+			};
 			this.connections = new AppsConnections(token, retries_limit);
 			this.eventAuthorizations = new AppsEventAuthorizations(token, retries_limit);
 			this.event = { authorizations: this.eventAuthorizations };
 			this.manifest = new AppsManifest(token, retries_limit);
 			this.user = new AppsUser(token, retries_limit);
+		}
+		connectManager(params = {}) {
+			return this._post("apps.connectManager", params);
+		}
+		disconnectManager(params = {}) {
+			return this._post("apps.disconnectManager", params);
+		}
+		managedInstall(params = {}) {
+			return this._post("apps.managedInstall", params);
 		}
 		uninstall(params = {}) {
 			return this._post_form("apps.uninstall", params);
@@ -1603,6 +1629,23 @@ var GASlacker = (function(exports) {
 	var Slackbot = class extends BaseAPI {
 		constructor(..._args) {
 			super(..._args);
+			this.feedback = { list: (params = {}) => this._post("slackbot.feedback.list", params) };
+			this.skillSets = {
+				create: (params = {}) => this._post("slackbot.skillSets.create", params),
+				delete: (params = {}) => this._post("slackbot.skillSets.delete", params),
+				delete_: (params = {}) => this.skillSets.delete(params),
+				info: (params = {}) => this._post("slackbot.skillSets.info", params),
+				items: {
+					add: (params = {}) => this._post("slackbot.skillSets.items.add", params),
+					remove: (params = {}) => this._post("slackbot.skillSets.items.remove", params)
+				},
+				library: {
+					add: (params = {}) => this._post("slackbot.skillSets.library.add", params),
+					remove: (params = {}) => this._post("slackbot.skillSets.library.remove", params)
+				},
+				list: (params = {}) => this._post("slackbot.skillSets.list", params),
+				update: (params = {}) => this._post("slackbot.skillSets.update", params)
+			};
 			this.skills = {
 				create: (params = {}) => this._post("slackbot.skills.create", params),
 				delete: (params = {}) => this._post("slackbot.skills.delete", params),
@@ -1615,6 +1658,7 @@ var GASlacker = (function(exports) {
 				list: (params = {}) => this._post("slackbot.skills.list", params),
 				update: (params = {}) => this._post("slackbot.skills.update", params)
 			};
+			this.traces = { list: (params = {}) => this._post("slackbot.traces.list", params) };
 		}
 	};
 	// src/methods/SlackLists.ts
@@ -1729,6 +1773,18 @@ var GASlacker = (function(exports) {
 		}
 		integrationLogs(params = {}) {
 			return this._get("team.integrationLogs", params);
+		}
+	};
+	// src/methods/Todos.ts
+	var Todos = class extends BaseAPI {
+		create(params = {}) {
+			return this._post("todos.create", params);
+		}
+		list(params = {}) {
+			return this._post("todos.list", params);
+		}
+		update(params = {}) {
+			return this._post("todos.update", params);
 		}
 	};
 	// src/methods/Tooling.ts
@@ -1909,6 +1965,7 @@ var GASlacker = (function(exports) {
 			this.slackLists = new SlackLists(token, retries_limit);
 			this.stars = new Stars(token, retries_limit);
 			this.team = new Team(token, retries_limit);
+			this.todos = new Todos(token, retries_limit);
 			this.tooling = new Tooling(null, retries_limit);
 			this.usergroups = new UserGroups(token, retries_limit);
 			this.users = new Users(token, retries_limit);

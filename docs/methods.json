@@ -2,7 +2,7 @@
   "schema_version": 1,
   "generated_from": "tests/routing.spec.ts",
   "effect_policy": "Known reads are read. Destructive action names are destructive. All other actions are write.",
-  "method_count": 393,
+  "method_count": 416,
   "methods": [
     {
       "path": "slack.admin.analytics.getFile",
@@ -10,6 +10,20 @@
       "transport": "get",
       "effect": "read",
       "docs": "https://docs.slack.dev/reference/methods/admin.analytics.getFile/"
+    },
+    {
+      "path": "slack.admin.analytics.channels.activity",
+      "endpoint": "admin.analytics.channels.activity",
+      "transport": "get",
+      "effect": "read",
+      "docs": "https://docs.slack.dev/reference/methods/admin.analytics.channels.activity/"
+    },
+    {
+      "path": "slack.admin.analytics.channels.metadata",
+      "endpoint": "admin.analytics.channels.metadata",
+      "transport": "get",
+      "effect": "read",
+      "docs": "https://docs.slack.dev/reference/methods/admin.analytics.channels.metadata/"
     },
     {
       "path": "slack.admin.analytics.members.activity",
@@ -1090,6 +1104,34 @@
       "docs": "https://docs.slack.dev/reference/methods/apps.managed.permissions.set/"
     },
     {
+      "path": "slack.apps.managed.teamAccess.revoke",
+      "endpoint": "apps.managed.teamAccess.revoke",
+      "transport": "json",
+      "effect": "destructive",
+      "docs": "https://docs.slack.dev/reference/methods/apps.managed.teamAccess.revoke/"
+    },
+    {
+      "path": "slack.apps.managedInstall",
+      "endpoint": "apps.managedInstall",
+      "transport": "json",
+      "effect": "write",
+      "docs": "https://docs.slack.dev/reference/methods/apps.managedInstall/"
+    },
+    {
+      "path": "slack.apps.connectManager",
+      "endpoint": "apps.connectManager",
+      "transport": "json",
+      "effect": "write",
+      "docs": "https://docs.slack.dev/reference/methods/apps.connectManager/"
+    },
+    {
+      "path": "slack.apps.disconnectManager",
+      "endpoint": "apps.disconnectManager",
+      "transport": "json",
+      "effect": "destructive",
+      "docs": "https://docs.slack.dev/reference/methods/apps.disconnectManager/"
+    },
+    {
       "path": "slack.apps.links.toggle",
       "endpoint": "apps.links.toggle",
       "transport": "form",
@@ -1179,6 +1221,27 @@
       "transport": "json",
       "effect": "destructive",
       "docs": "https://docs.slack.dev/reference/methods/apps.auth.external.delete/"
+    },
+    {
+      "path": "slack.apps.collaborators.add",
+      "endpoint": "apps.collaborators.add",
+      "transport": "json",
+      "effect": "write",
+      "docs": "https://docs.slack.dev/reference/methods/apps.collaborators.add/"
+    },
+    {
+      "path": "slack.apps.collaborators.list",
+      "endpoint": "apps.collaborators.list",
+      "transport": "json",
+      "effect": "read",
+      "docs": "https://docs.slack.dev/reference/methods/apps.collaborators.list/"
+    },
+    {
+      "path": "slack.apps.collaborators.remove",
+      "endpoint": "apps.collaborators.remove",
+      "transport": "json",
+      "effect": "destructive",
+      "docs": "https://docs.slack.dev/reference/methods/apps.collaborators.remove/"
     },
     {
       "path": "slack.apps.activities.list",
@@ -2329,6 +2392,83 @@
       "docs": "https://docs.slack.dev/reference/methods/slackbot.skills.create/"
     },
     {
+      "path": "slack.slackbot.feedback.list",
+      "endpoint": "slackbot.feedback.list",
+      "transport": "json",
+      "effect": "read",
+      "docs": "https://docs.slack.dev/reference/methods/slackbot.feedback.list/"
+    },
+    {
+      "path": "slack.slackbot.skillSets.create",
+      "endpoint": "slackbot.skillSets.create",
+      "transport": "json",
+      "effect": "write",
+      "docs": "https://docs.slack.dev/reference/methods/slackbot.skillSets.create/"
+    },
+    {
+      "path": "slack.slackbot.skillSets.delete",
+      "endpoint": "slackbot.skillSets.delete",
+      "transport": "json",
+      "effect": "destructive",
+      "docs": "https://docs.slack.dev/reference/methods/slackbot.skillSets.delete/"
+    },
+    {
+      "path": "slack.slackbot.skillSets.info",
+      "endpoint": "slackbot.skillSets.info",
+      "transport": "json",
+      "effect": "read",
+      "docs": "https://docs.slack.dev/reference/methods/slackbot.skillSets.info/"
+    },
+    {
+      "path": "slack.slackbot.skillSets.list",
+      "endpoint": "slackbot.skillSets.list",
+      "transport": "json",
+      "effect": "read",
+      "docs": "https://docs.slack.dev/reference/methods/slackbot.skillSets.list/"
+    },
+    {
+      "path": "slack.slackbot.skillSets.update",
+      "endpoint": "slackbot.skillSets.update",
+      "transport": "json",
+      "effect": "write",
+      "docs": "https://docs.slack.dev/reference/methods/slackbot.skillSets.update/"
+    },
+    {
+      "path": "slack.slackbot.skillSets.items.add",
+      "endpoint": "slackbot.skillSets.items.add",
+      "transport": "json",
+      "effect": "write",
+      "docs": "https://docs.slack.dev/reference/methods/slackbot.skillSets.items.add/"
+    },
+    {
+      "path": "slack.slackbot.skillSets.items.remove",
+      "endpoint": "slackbot.skillSets.items.remove",
+      "transport": "json",
+      "effect": "destructive",
+      "docs": "https://docs.slack.dev/reference/methods/slackbot.skillSets.items.remove/"
+    },
+    {
+      "path": "slack.slackbot.skillSets.library.add",
+      "endpoint": "slackbot.skillSets.library.add",
+      "transport": "json",
+      "effect": "write",
+      "docs": "https://docs.slack.dev/reference/methods/slackbot.skillSets.library.add/"
+    },
+    {
+      "path": "slack.slackbot.skillSets.library.remove",
+      "endpoint": "slackbot.skillSets.library.remove",
+      "transport": "json",
+      "effect": "destructive",
+      "docs": "https://docs.slack.dev/reference/methods/slackbot.skillSets.library.remove/"
+    },
+    {
+      "path": "slack.slackbot.traces.list",
+      "endpoint": "slackbot.traces.list",
+      "transport": "json",
+      "effect": "read",
+      "docs": "https://docs.slack.dev/reference/methods/slackbot.traces.list/"
+    },
+    {
       "path": "slack.slackLists.create",
       "endpoint": "slackLists.create",
       "transport": "json",
@@ -2432,6 +2572,27 @@
       "transport": "json",
       "effect": "destructive",
       "docs": "https://docs.slack.dev/reference/methods/stars.remove/"
+    },
+    {
+      "path": "slack.todos.create",
+      "endpoint": "todos.create",
+      "transport": "json",
+      "effect": "write",
+      "docs": "https://docs.slack.dev/reference/methods/todos.create/"
+    },
+    {
+      "path": "slack.todos.list",
+      "endpoint": "todos.list",
+      "transport": "json",
+      "effect": "read",
+      "docs": "https://docs.slack.dev/reference/methods/todos.list/"
+    },
+    {
+      "path": "slack.todos.update",
+      "endpoint": "todos.update",
+      "transport": "json",
+      "effect": "write",
+      "docs": "https://docs.slack.dev/reference/methods/todos.update/"
     },
     {
       "path": "slack.team.accessLogs",

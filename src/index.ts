@@ -32,6 +32,7 @@ import Slackbot from './methods/Slackbot'
 import SlackLists from './methods/SlackLists'
 import Stars from './methods/Stars'
 import Team from './methods/Team'
+import Todos from './methods/Todos'
 import Tooling from './methods/Tooling'
 import UserGroups from './methods/UserGroups'
 import Users from './methods/Users'
@@ -77,6 +78,7 @@ export class Methods {
   public slackLists
   public stars
   public team
+  public todos
   public tooling
   public usergroups
   public users
@@ -120,6 +122,7 @@ export class Methods {
     this.slackLists = new SlackLists(token, retries_limit)
     this.stars = new Stars(token, retries_limit)
     this.team = new Team(token, retries_limit)
+    this.todos = new Todos(token, retries_limit)
     // tooling.tokens.rotate authenticates with refresh_token and rejects a bearer token
     this.tooling = new Tooling(null, retries_limit)
     this.usergroups = new UserGroups(token, retries_limit)

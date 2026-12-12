@@ -33,6 +33,11 @@ export default class Apps extends BaseAPI {
             get: (params?: SlackParams) => import("./BaseAPI").SlackResponse;
         };
     };
+    collaborators: {
+        add: (params?: SlackParams) => import("./BaseAPI").SlackResponse;
+        list: (params?: SlackParams) => import("./BaseAPI").SlackResponse;
+        remove: (params?: SlackParams) => import("./BaseAPI").SlackResponse;
+    };
     datastore: {
         bulkDelete: (params?: SlackParams) => import("./BaseAPI").SlackResponse;
         bulkGet: (params?: SlackParams) => import("./BaseAPI").SlackResponse;
@@ -55,6 +60,9 @@ export default class Apps extends BaseAPI {
         permissions: {
             set: (params?: SlackParams) => import("./BaseAPI").SlackResponse;
         };
+        teamAccess: {
+            revoke: (params?: SlackParams) => import("./BaseAPI").SlackResponse;
+        };
     };
     connections: AppsConnections;
     event: {
@@ -64,6 +72,9 @@ export default class Apps extends BaseAPI {
     manifest: AppsManifest;
     user: AppsUser;
     constructor(token: string | null, retries_limit?: number);
+    connectManager(params?: SlackParams): import("./BaseAPI").SlackResponse;
+    disconnectManager(params?: SlackParams): import("./BaseAPI").SlackResponse;
+    managedInstall(params?: SlackParams): import("./BaseAPI").SlackResponse;
     uninstall(params?: SlackParams): import("./BaseAPI").SlackResponse;
 }
 export {};
